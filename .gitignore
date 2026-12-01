@@ -1,0 +1,22 @@
+# Kho này CHỈ chứa mã dựng khóa học và tài liệu đã che mật khẩu.
+# Mặc định bỏ qua mọi thứ ở thư mục gốc (slide, giáo trình, đề thi, file nhóm trên Drive...)
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/moodle-build/
+
+# Trong moodle-build: bỏ file sinh ra, file chứa mật khẩu, sao lưu database, zip plugin
+/moodle-build/out/
+/moodle-build/backup/
+/moodle-build/plugins_dl/
+/moodle-build/preview/
+
+# An toàn thêm
+*.sql
+*.mbz
+*accounts*.json
+build_result.json
+TAI_KHOAN*
+config.php
+~$*

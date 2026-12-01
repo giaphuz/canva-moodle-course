@@ -1,0 +1,20 @@
+<?php
+define('CLI_SCRIPT', true);
+require('C:/wamp64/www/moodle/config.php');
+global $DB, $CFG;
+echo "release: $CFG->release\n";
+echo "theme: $CFG->theme | lang: $CFG->lang | dirroot: $CFG->dirroot\n";
+echo "courses:\n"; foreach ($DB->get_records('course', null, 'id', 'id,shortname,fullname,category') as $c) echo "  $c->id $c->shortname | $c->fullname | cat $c->category\n";
+echo "categories:\n"; foreach ($DB->get_records('course_categories', null, 'id', 'id,name,parent') as $c) echo "  $c->id $c->name (parent $c->parent)\n";
+echo "users: ".$DB->count_records('user', ['deleted'=>0])."\n";
+foreach ($DB->get_records('user', ['deleted'=>0], 'id', 'id,username,firstname,lastname', 0, 15) as $u) echo "  $u->id $u->username $u->firstname $u->lastname\n";
+$pm = core_plugin_manager::instance();
+foreach (['mod_customcert','block_xp','theme_boost_union','theme_moove','block_completion_progress','mod_checklist','mod_interactivevideo','mod_game','format_tiles'] as $p) echo "plugin $p: ".($pm->get_plugin_info($p) ? 'YES' : 'no')."\n";
+echo "h5p libraries: ".$DB->count_records('h5p_libraries')."\n";
+foreach ($DB->get_records_sql("SELECT id,machinename,majorversion,minorversion,runnable FROM {h5p_libraries} WHERE runnable=1 ORDER BY machinename") as $l) echo "  $l->machinename $l->majorversion.$l->minorversion\n";
+echo "langs: ".implode(',', array_keys(get_string_manager()->get_list_of_translations()))."\n";
+echo "badges enabled: ".(int)$CFG->enablebadges." completion: ".(int)$CFG->enablecompletion." availability: ".(int)$CFG->enableavailability."\n";
+echo "cron last: ".get_config('tool_task','lastcronstart')."\n";
+echo "smtp: ".($CFG->smtphosts ?? '').'|'.$CFG->noreplyaddress."\n";
+echo "guestloginbutton: $CFG->guestloginbutton forcelogin: ".(int)$CFG->forcelogin."\n";
+echo "maxbytes: $CFG->maxbytes upload_max: ".ini_get('upload_max_filesize')."\n";
